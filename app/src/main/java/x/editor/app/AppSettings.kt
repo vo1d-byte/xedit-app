@@ -16,6 +16,7 @@
 
 package x.editor.app
 
+import x.editor.app.treesitter.AppGrammarSource
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
@@ -29,7 +30,7 @@ import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 
 import x.editor.app.highlight.HighlightThemeFiles
-import x.editor.app.highlight.HighlightThemes
+import x.github.module.editor.treesitter.HighlightThemes
 
 /**
  * The settings of the app as a whole: the theme (dark or not, pure black, colors
@@ -220,7 +221,7 @@ object AppSettings {
      * Empty if it cannot be read. Reads the file: not on the main thread.
      */
     fun highlightThemeSwatches(context: Context, name: String, max: Int = 5): IntArray {
-        val theme = HighlightThemes.get(context, name) ?: return IntArray(0)
+        val theme = HighlightThemes.get(AppGrammarSource(context), name) ?: return IntArray(0)
         val picked = LinkedHashSet<Int>()
         theme.editorColors?.background?.let { picked += it }
         for (kind in SWATCH_CAPTURES) {

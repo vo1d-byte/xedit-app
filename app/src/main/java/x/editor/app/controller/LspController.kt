@@ -16,6 +16,7 @@
 
 package x.editor.app.controller
 
+import x.editor.app.treesitter.AppGrammarSource
 import android.app.Activity
 import android.text.style.TypefaceSpan
 import android.content.res.Configuration
@@ -52,7 +53,7 @@ import kotlinx.serialization.json.JsonObject
 import x.editor.app.R
 import x.editor.app.lsp.HoverSpans
 import x.editor.app.lsp.HoverMarkdown
-import x.editor.app.highlight.HighlightThemes
+import x.github.module.editor.treesitter.HighlightThemes
 import x.editor.app.AppSettings
 import x.editor.app.completion.BufferWords
 import x.editor.app.completion.PathCompletion
@@ -2147,7 +2148,7 @@ internal class LspController(private val activity: Activity) {
         val night = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val name = AppSettings.resolveHighlightTheme(activity, night)
         palette?.let { (cached, colors) -> if (cached == name) return colors }
-        val theme = withContext(Dispatchers.IO) { runCatching { HighlightThemes.get(activity, name) }.getOrNull() }
+        val theme = withContext(Dispatchers.IO) { runCatching { HighlightThemes.get(AppGrammarSource(activity), name) }.getOrNull() }
         fun color(capture: String, fallback: Long) = theme?.styleFor(capture, null)?.foreground ?: fallback.toInt()
         val onSurface = MaterialColors.getColor(activity, com.google.android.material.R.attr.colorOnSurface, 0xFFE6E6E6.toInt())
         val colors = HoverSpans.Palette(

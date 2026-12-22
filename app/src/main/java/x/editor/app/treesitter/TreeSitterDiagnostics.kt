@@ -20,7 +20,7 @@ import android.content.Context
 
 import java.io.File
 
-import x.editor.app.highlight.TreeSitterLookup
+import x.github.module.editor.treesitter.TreeSitterLookup
 import x.editor.app.util.DeviceUtils
 
 /**

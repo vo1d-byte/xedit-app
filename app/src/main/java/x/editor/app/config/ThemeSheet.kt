@@ -44,10 +44,10 @@ import x.editor.app.Constants
 import x.editor.app.R
 import x.editor.app.completion.SheetCompletion
 import x.editor.app.completion.SheetSchemas
-import x.editor.app.highlight.EditorColorScheme
-import x.editor.app.highlight.HighlightTheme
+import x.github.module.editor.treesitter.EditorColorScheme
+import x.github.module.editor.treesitter.HighlightTheme
 import x.editor.app.highlight.HighlightThemeFiles
-import x.editor.app.highlight.HighlightThemes
+import x.github.module.editor.treesitter.HighlightThemes
 import x.editor.app.view.CodeEditorView
 import x.github.module.editor.view.EditorView
 import x.github.module.piecetable.PieceTreeTextBuffer

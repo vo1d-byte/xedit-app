@@ -16,6 +16,7 @@
 
 package x.editor.app.view
 
+import x.editor.app.treesitter.AppGrammarSource
 import x.editor.app.R
 import x.github.module.editor.input.EditorClipboard
 import android.widget.Toast
@@ -26,8 +27,8 @@ import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.findViewTreeViewModelStoreOwner
 
-import x.editor.app.highlight.TreeSitterEngine
-import x.editor.app.highlight.TreeSitterHighlighter
+import x.github.module.editor.treesitter.TreeSitterEngine
+import x.github.module.editor.treesitter.TreeSitterHighlighter
 import x.editor.app.viewmodel.EditorViewModel
 
 import x.github.module.editor.model.EditorDocument
@@ -47,7 +48,7 @@ class CodeEditorView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : EditorView(context, attrs, defStyleAttr) {
       
-    public val syntaxEngine by lazy { TreeSitterEngine(context) }
+    public val syntaxEngine by lazy { TreeSitterEngine(AppGrammarSource(context)) }
     
     // styles the lines from the syntax tree, and keeps the tree in step with the text
     private val highlighter = TreeSitterHighlighter(

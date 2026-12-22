@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
-import android.content.Context
 import android.graphics.Color
 import android.util.Log
 
@@ -216,8 +215,8 @@ object HighlightThemes {
      * The theme [name]; null if there is no such file, or it cannot be read (logged).
      * Reads the file the first time, and when it has changed: not on the main thread.
      */
-    fun get(context: Context, name: String): HighlightTheme? {
-        val file = HighlightThemeFiles.fileOf(context, name)
+    fun get(source: GrammarSource, name: String): HighlightTheme? {
+        val file = source.themeFile(name)
         if (file == null) {
             cache.remove(name)
             return null

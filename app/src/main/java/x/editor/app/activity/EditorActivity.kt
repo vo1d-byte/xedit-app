@@ -16,6 +16,7 @@
 
 package x.editor.app.activity
 
+import x.editor.app.treesitter.AppGrammarSource
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -139,8 +140,8 @@ import x.editor.app.filetree.DocumentPaths
 import x.editor.app.databinding.ActivityEditorBinding
 import x.editor.app.download.FileDownloader
 import x.editor.app.download.RemoteFile
-import x.editor.app.highlight.EditorColorScheme
-import x.editor.app.highlight.HighlightThemes
+import x.github.module.editor.treesitter.EditorColorScheme
+import x.github.module.editor.treesitter.HighlightThemes
 import x.editor.app.service.DiskChanges
 import x.editor.app.service.DiskState
 import x.editor.app.service.DocumentSaves
@@ -161,8 +162,7 @@ import x.editor.app.shortcut.ShortcutsSheet
 import x.editor.app.treesitter.TreeSitterResources
 import x.editor.app.treesitter.TreeSitterUpdateWorker
 import x.editor.app.treesitter.TreeSitterUpdater
-import x.editor.app.util.DeviceUtils
-import x.editor.app.highlight.TreeSitterEngine
+import x.github.module.editor.treesitter.TreeSitterEngine
 import x.editor.app.util.isPermissionDenied
 import x.editor.app.view.CascadeMenu
 import x.editor.app.view.CodeEditorView
@@ -1671,7 +1671,7 @@ class EditorActivity : BaseActivity() {
             val engine = editor.syntaxEngine
             val loaded = engine in sheetEnginesWithResources
             withContext(Dispatchers.IO) {
-                if (!loaded) engine.loadResources(DeviceUtils.getArchName(), theme)
+                if (!loaded) engine.loadResources(theme)
                 engine.prepare(name, editor.getTextBuffer())
             }
             sheetEnginesWithResources += engine
@@ -2175,7 +2175,7 @@ class EditorActivity : BaseActivity() {
     private fun loadEditorColors(settings: EditorSettings = EditorSettings.load(this, isAppNightMode)) {
         lifecycleScope.launch {
             val theme = withContext(Dispatchers.IO) {
-                HighlightThemes.get(this@EditorActivity, settings.highlightTheme)
+                HighlightThemes.get(AppGrammarSource(this@EditorActivity), settings.highlightTheme)
             }
             if (theme != null) {
                 followHighlightTheme(settings.highlightTheme, HighlightThemes.isDark(theme))

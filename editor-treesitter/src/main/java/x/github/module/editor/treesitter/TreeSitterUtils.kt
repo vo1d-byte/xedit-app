@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
 /**
  * One capture of a query: its name (`string`, `comment`, `fold`, `indent.begin`) and

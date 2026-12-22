@@ -67,6 +67,7 @@ dependencies {
     // Dependency on a local library module editor
     implementation(project(":crash"))
     implementation(project(":editor"))
+    implementation(project(":editor-treesitter"))
     implementation(project(":document"))
     implementation(project(":piecetable"))
     implementation(project(":treesitter"))

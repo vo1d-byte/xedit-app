@@ -49,6 +49,7 @@ gradle wrapper                                     # 仓库不带 wrapper，也�
 | --- | --- | --- |
 | [`app`](app) | 应用本身：界面、设置、高亮、语言服务器、控制台、工具链 | [说明](app/README_CN.md) · [配置](app/CONFIG_CN.md) · [工具链](app/TOOLCHAIN_CN.md) |
 | [`editor`](editor) | 代码编辑控件 `EditorView` | [说明](editor/README_CN.md) · [设计](editor/DESIGN_CN.md) |
+| [`editor-treesitter`](editor-treesitter) | 为 `EditorView` 提供 tree-sitter 高亮、折叠、缩进参考线和括号匹配 | [说明（英文）](editor-treesitter/README.md) |
 | [`piecetable`](piecetable) | piece tree 文本缓冲区，移植自 VS Code | [说明](piecetable/README_CN.md) · [设计](piecetable/DESIGN_CN.md) |
 | [`treesitter`](treesitter) | tree-sitter 的 Kotlin/JNI 绑定，谓词在原生层判断 | [说明](treesitter/README_CN.md) |
 | [`lsp`](lsp) | 基于 lsp4j 的 LSP 客户端，接口为普通 Kotlin 类型 | [说明](lsp/README_CN.md) |

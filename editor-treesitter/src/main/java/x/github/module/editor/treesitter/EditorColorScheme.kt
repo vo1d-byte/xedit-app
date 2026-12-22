@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
 import android.content.Context
 import android.graphics.Color

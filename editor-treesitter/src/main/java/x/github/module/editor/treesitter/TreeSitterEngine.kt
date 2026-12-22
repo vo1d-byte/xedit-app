@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
-import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.text.SpannableString
@@ -44,9 +43,6 @@ import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.util.concurrent.Executors
 
-import x.editor.app.treesitter.TreeSitterResources
-import x.editor.app.util.DeviceUtils
-import x.editor.app.util.JsonUtils
 import x.github.module.piecetable.PieceTreeSnapshot
 import x.github.module.piecetable.PieceTreeTextBuffer
 import x.github.module.piecetable.common.Range
@@ -91,9 +87,9 @@ import x.github.module.treesitter.TSTree
  * memory that the garbage collector does not see. They are closed here as soon
  * as they are replaced or no longer needed; nothing is left to a finalizer.
  *
- * @param context the current context
+ * @param source where the grammar libraries, queries, file types and themes are
  */
-class TreeSitterEngine(private val context: Context) {
+class TreeSitterEngine(val source: GrammarSource) {
     
     // the tree sitter parser
     private var parser: TSParser? = null
@@ -148,7 +144,7 @@ class TreeSitterEngine(private val context: Context) {
     // the parts of the text in other languages (Markdown in Markdown, code in code
     // blocks, JavaScript in HTML, ...), see TreeSitterInjections
     private val injections = TreeSitterInjections(
-        queriesDir = { TreeSitterResources.queriesDir(context) },
+        queriesDir = { source.queriesDir },
         libraries = { libraryFiles },
         fileTypes = { grammarSymbols },
         readPattern = { dir, grammar, kind -> readQueryPattern(dir, grammar, kind) }
@@ -213,7 +209,7 @@ class TreeSitterEngine(private val context: Context) {
             val language = TSLanguage(library.path, symbol)
             // the query files directory: files/treesitter/queries; the folder of the
             // grammar is named as the grammar names itself, or as its symbol says
-            val queryDir = TreeSitterResources.queriesDir(context)
+            val queryDir = source.queriesDir
             val names = TreeSitterLookup.queryNames(language.name, symbol)
             val grammarName = TreeSitterLookup.findQueryName(queryDir, names) ?: run {
                 Log.w(TAG, "$fileName: no highlights.scm in ${queryDir.path} for any of $names")
@@ -1618,27 +1614,26 @@ class TreeSitterEngine(private val context: Context) {
     /**
      * Dynamic loading the tree-sitter language libraries and config files
      *
-     * Everything is read from `files/treesitter` (see TreeSitterResources): the
-     * libraries of this device from `<arch>` (in folders below it too), the file
-     * types from `config/filetypes.json`, the theme from `themes/<name>.json`.
-     * These files are downloaded, so one that is missing or broken is logged and
+     * Everything is read from [source]: the libraries of this device from
+     * [GrammarSource.languagesDir] (in folders below it too), the file types from
+     * [GrammarSource.fileTypesFile], the theme from [GrammarSource.themeFile].
+     * These files may be downloaded, so one that is missing or broken is logged and
      * skipped (what was loaded before stays).
      *
-     * @param archName the architecture of the device, see DeviceUtils.getArchName
      * @param styleName the name of the highlight theme
      */
-    fun loadResources(archName: String, styleName: String) {
+    fun loadResources(styleName: String) {
         val libraries = HashMap<String, File>()
         grammarDir().walkTopDown()
             .filter { it.isFile && it.name.endsWith(".so") }
             .forEach { library ->
-                if (TreeSitterResources.loadLibrary(library)) {
+                if (source.loadLibrary(library)) {
                     libraries[library.name] = library
                 }
             }
         libraryFiles = libraries
 
-        loadConfig(TreeSitterResources.fileTypesFile(context)) { loadFileTypes(it) }
+        loadConfig(source.fileTypesFile) { loadFileTypes(it) }
         loadHighlightStyle(styleName)
     }
 
@@ -1649,7 +1644,7 @@ class TreeSitterEngine(private val context: Context) {
      * text again.
      */
     fun loadHighlightStyle(styleName: String) {
-        HighlightThemes.get(context, styleName)?.let {
+        HighlightThemes.get(source, styleName)?.let {
             theme = it
             // the captures were styled with the theme before
             invalidateCaptures()
@@ -1758,8 +1753,8 @@ class TreeSitterEngine(private val context: Context) {
             File(dir, "$grammar/$kind.scm").takeIf { it.isFile }?.readText()
         }
 
-    // where the grammar libraries of this device are: files/treesitter/<arch>
-    private fun grammarDir(): File = TreeSitterResources.languagesDir(context)
+    // where the grammar libraries of this device are
+    private fun grammarDir(): File = source.languagesDir
 
     private companion object {
         const val TAG = "TreeSitterEngine"

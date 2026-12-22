@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
 /**
  * The highlight captures found so far, in blocks of the text (see TreeSitterEngine):

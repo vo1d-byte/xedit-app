@@ -49,6 +49,7 @@ What each module's tests cover is in its README.
 | --- | --- | --- |
 | [`app`](app) | The app: screens, settings, highlighting, language servers, console, toolchain | [Guide](app/README.md) · [Configuration](app/CONFIG.md) · [Toolchain](app/TOOLCHAIN.md) |
 | [`editor`](editor) | The code editor view, `EditorView` | [Guide](editor/README.md) · [Design](editor/DESIGN.md) |
+| [`editor-treesitter`](editor-treesitter) | Tree-sitter highlighting, folding, indent guides and bracket matching for `EditorView` | [Guide](editor-treesitter/README.md) |
 | [`piecetable`](piecetable) | Piece tree text buffer, ported from VS Code | [Guide](piecetable/README.md) · [Design](piecetable/DESIGN.md) |
 | [`treesitter`](treesitter) | Kotlin/JNI bindings of tree-sitter, with predicates decided natively | [Guide](treesitter/README.md) |
 | [`lsp`](lsp) | LSP client on lsp4j, with plain Kotlin types | [Guide](lsp/README.md) |

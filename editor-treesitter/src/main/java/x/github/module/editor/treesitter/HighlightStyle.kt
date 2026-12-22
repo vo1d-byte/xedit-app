@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
 /**
  * How the text of one kind of syntax node is drawn, as a theme file describes it.

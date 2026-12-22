@@ -67,13 +67,14 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
-    implementation(project(":piecetable"))
+    // its types are in the public API (getTextBuffer, setBuffer, EditSession)
+    api(project(":piecetable"))
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     
     implementation(libs.core)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.material)
-    implementation(libs.kotlinx.serialization.json)
+    api(libs.kotlinx.serialization.json)
     
     // Use the Kotlin JUnit 5 integration.
     testImplementation(libs.kotlin.test.junit5)

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package x.editor.app.highlight
+package x.github.module.editor.treesitter
 
 import x.github.module.editor.input.AutoPairFilter
 import x.github.module.editor.model.EditorBuffer
@@ -28,7 +28,7 @@ import x.github.module.editor.structure.IndentationFoldingProvider
 import x.github.module.editor.structure.IndentationGuideProvider
 import x.github.module.editor.structure.PlainBracketMatcher
 
-import x.editor.app.highlight.TreeSitterEngine.QueryKind
+import x.github.module.editor.treesitter.TreeSitterEngine.QueryKind
 
 /**
  * The structure of the text, from the syntax tree: which brackets pair up, where the

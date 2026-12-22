@@ -16,6 +16,8 @@
 
 package x.editor.app.highlight
 
+import x.github.module.editor.treesitter.HighlightTheme
+import x.github.module.editor.treesitter.HighlightThemes
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns

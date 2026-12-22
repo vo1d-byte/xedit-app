@@ -29,6 +29,7 @@ include(
     ":bypass",
     ":crash", 
     ":editor", 
+    ":editor-treesitter",
     ":lsp",
     ":document", 
     ":piecetable", 

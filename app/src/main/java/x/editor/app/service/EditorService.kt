@@ -42,9 +42,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 import x.editor.app.AppDirs
-import x.editor.app.highlight.TreeSitterEngine
+import x.github.module.editor.treesitter.TreeSitterEngine
 import x.editor.app.session.SessionFiles
-import x.editor.app.util.DeviceUtils
 import x.editor.app.util.FileUtils
 
 import x.github.module.editor.model.EditSession
@@ -106,7 +105,7 @@ public class EditorService : Service() {
         syntaxEngine: TreeSitterEngine
     ) = withContext(Dispatchers.IO) {
         // reads files and loads libraries: not on the main thread
-        syntaxEngine.loadResources(DeviceUtils.getArchName(), styleName)
+        syntaxEngine.loadResources(styleName)
     }
 
     /** Loads the style [styleName] in place of the one loaded before. */
