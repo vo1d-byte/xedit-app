@@ -1,0 +1,68 @@
+name: Apply library patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-and-build:
+    runs-on: ubuntu-latest
+    env:
+      TREE_SITTER_REF: v0.27.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply patch and push branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b library
+          # GITHUB_TOKEN may not push workflow files, so leave them out
+          git apply --3way --exclude='.github/workflows/*' xedit-library.patch
+          git rm -q xedit-library.patch
+          git commit -m "Add editor-treesitter" -m $'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01M3mx7e78pCriLq5MJQ5B9g'
+          git push -f origin library
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Prepare native sources and CMake
+        run: |
+          python3 treesitter/get_treesitter_source.py --branch "$TREE_SITTER_REF"
+          CMAKE_VERSION=$(grep -oP '^cmake\s*=\s*"\K[^"+]+' libs.versions.toml | head -n1)
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "cmake;$CMAKE_VERSION"
+
+      - name: Build app and libraries
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug publishReleasePublicationToDistRepository \
+            -PtreeSitterBranch="$TREE_SITTER_REF" --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xedit-libraries
+          path: build/repo
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xedit-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Unit tests
+        run: ./gradlew test -PtreeSitterBranch="$TREE_SITTER_REF" --stacktrace
